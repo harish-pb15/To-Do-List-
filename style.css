@@ -1,0 +1,355 @@
+* {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    box-sizing: border-box;
+}
+
+.container {
+    width: 100%;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #153677, #4e085f);
+    padding: 10px;
+}
+
+.todo-app {
+    width: 100%;
+    max-width: 540px;
+    background: #fff;
+    margin: 100px auto 20px;
+    /*margin: top right-left bottom;*/
+    padding: 40px 30px 70px;
+    border-radius: 10px;
+}
+
+.todo-app h2 {
+    color: #002765;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 30px;
+}
+
+.todo-app h2 img {
+    width: 32px;
+    margin-left: 10px;
+}
+
+.row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    /*lex container ke andar items ke beech maximum available space distribute kar dena.*/
+    background: #edeef0;
+    border-radius: 30px;
+    padding-left: 20px;
+    margin-bottom: 25px;
+    margin-top: 15px;
+}
+
+input {
+    flex: 1;
+    /*flex: 1 ka matlab hai ki flex item ko available remaining space equally occupy karne do.*/
+    border: none;
+    outline: none;
+    background: transparent;
+    padding: 10px;
+    font-weight: 500;
+
+}
+
+button {
+    border: none;
+    outline: none;
+    padding: 17px 50px;
+    background: #ff5945;
+    color: #fff;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 40px;
+}
+
+ul li {
+    list-style: none;
+    font-size: 17px;
+    padding: 12px 8px 12px 50px;
+    user-select: none;
+    /*user-select: none ka matlab hai ki user webpage ke us element ke text ko select (highlight) nahi kar sakta.*/
+    position: relative;
+    cursor: pointer;
+}
+
+ul li::before
+
+/*ul li::before CSS ka ek pseudo-element selector hai. Iska use kisi <li> element ke content se pehle kuch extra content add karne ke liye hota hai.*/
+    {
+    content: '';
+    position: absolute;
+    height: 28px;
+    width: 28px;
+    border-radius: 50%;
+    background-image: url(images/OIP\ \(1\).jpeg);
+    background-size: cover;
+    background-position: center;
+    top: 8px;
+    left: 8px;
+}
+
+ul li.checked {
+
+    color: #555;
+    text-decoration: line-through;
+}
+
+ul li.checked::before {
+    background-image: url(images/OIP\ \(2\).jpeg);
+}
+
+ul li span {
+    position: absolute;
+    right: 0;
+    top: 6px;
+    width: 40px;
+    height: 40px;
+    font-size: 23px;
+    color: #555;
+    text-align: center;
+    border-radius: 50%;
+    line-height: 40px; /*height of text is 40 px , ye isi loye add kra hai taaki span wala cross hover krne par center me dikhe */
+}
+
+ul li span:hover {
+    background: #edeef0;
+}
+
+
+
+/*Animations*/
+/* =================================
+   1. TODO CARD ENTRANCE ANIMATION
+================================= */
+
+.todo-app {
+    animation: cardEnter 0.7s ease-out;
+}
+
+@keyframes cardEnter {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =================================
+   2. ADD TASK ANIMATION
+================================= */
+
+ul li {
+    animation: taskEnter 0.4s ease;
+}
+
+@keyframes taskEnter {
+    from {
+        opacity: 0;
+        transform: translateX(-25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+
+/* =================================
+   3. DELETE TASK ANIMATION
+================================= */
+
+ul li.removing {
+    animation: taskDelete 0.35s ease forwards;
+}
+
+@keyframes taskDelete {
+    from {
+        opacity: 1;
+        transform: translateX(0);
+        max-height: 60px;
+    }
+
+    to {
+        opacity: 0;
+        transform: translateX(40px);
+        max-height: 0;
+        padding-top: 0;
+        padding-bottom: 0;
+    }
+}
+
+
+/* =================================
+   4. ADD BUTTON HOVER ANIMATION
+================================= */
+
+button {
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    background: #e84332;
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(255, 89, 69, 0.3);
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+
+/* =================================
+   5. INPUT FOCUS ANIMATION
+================================= */
+
+.row {
+    transition: all 0.3s ease;
+}
+
+.row:focus-within {
+    box-shadow: 0 0 0 3px rgba(21, 54, 119, 0.15);
+    transform: scale(1.02);
+}
+
+
+/* =================================
+   6. CHECKED TASK ANIMATION
+================================= */
+
+ul li {
+    transition: color 0.3s ease;
+}
+
+ul li::before {
+    transition: transform 0.3s ease;
+}
+
+ul li.checked::before {
+    animation: checkAnimation 0.3s ease;
+}
+
+@keyframes checkAnimation {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.25);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+
+/* =================================
+   7. DELETE ICON HOVER ANIMATION
+================================= */
+
+ul li span {
+    transition: all 0.3s ease;
+}
+
+ul li span:hover {
+    background: #edeef0;
+    transform: rotate(90deg);
+    color: #ff5945;
+}
+
+
+/*media query*/
+/* =================================
+   RESPONSIVE DESIGN FOR MOBILE
+================================= */
+
+@media (max-width: 600px) {
+
+    .container {
+        padding: 15px;
+    }
+
+    .todo-app {
+        width: 100%;
+        margin: 60px auto 20px;
+        padding: 30px 20px 50px;
+    }
+
+    .todo-app h2 {
+        font-size: 22px;
+        margin-bottom: 25px;
+    }
+
+    .todo-app h2 img {
+        width: 28px;
+    }
+
+    .row {
+        padding-left: 12px;
+    }
+
+    input {
+        min-width: 0;
+        font-size: 14px;
+    }
+
+    button {
+        padding: 14px 25px;
+        font-size: 14px;
+    }
+
+    ul li {
+        font-size: 15px;
+        padding: 12px 45px 12px 45px;
+    }
+
+    ul li::before {
+        width: 25px;
+        height: 25px;
+    }
+
+    ul li span {
+        width: 35px;
+        height: 35px;
+        line-height: 35px;
+        font-size: 21px;
+    }
+}
+
+
+/* =================================
+   EXTRA SMALL PHONES
+================================= */
+
+@media (max-width: 360px) {
+
+    .todo-app {
+        padding: 25px 15px 40px;
+    }
+
+    .todo-app h2 {
+        font-size: 19px;
+    }
+
+    button {
+        padding: 12px 18px;
+    }
+
+    ul li {
+        font-size: 14px;
+    }
+
+}
